@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { extractAllCourses, getBatches, getDepartments } from '@/lib/course-extractor';
 
+// Read the sheet at request time. Without this, Next.js saves the response at build time.
+export const dynamic = 'force-dynamic';
+
 // Cache for courses data
 let cachedCourses: any = null;
 let cacheTimestamp: number = 0;
